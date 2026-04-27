@@ -9,10 +9,17 @@ spec:
     name: demo-app   # controla este deployment
   minReplicas: 1
   maxReplicas: 5
+
+  behavior: 
+    scaleUp:
+      stabilizationWindowSeconds: 15
+    scaleDown:
+      stabilizationWindowSeconds: 25
+
   metrics:
   - type: Resource
     resource:
       name: cpu
       target:
         type: Utilization
-        averageUtilization: 50
+        averageUtilization: 70
